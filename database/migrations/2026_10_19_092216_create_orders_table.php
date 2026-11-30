@@ -6,37 +6,26 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->string('voucher_no');
-            $table->decimal('total',10,2);
-            $table->string('qty');
-            $table->string('payment_slip'); 
-            $table->string('status');
-            $table->string('note');  
-            
-            $table->unsignedBigInteger('item_id')
-            ->references('id')
-            ->on('items')
-            ->onDelete('cascade');
 
-            $table->unsignedBigInteger('payment_id');
-            $table->foreign('payment_id')
-            ->references('id')
-            ->on('payments')
-            ->onDelete('cascade');
+            $table->string('customer_name');
+            $table->string('customer_email')->nullable();
+            $table->string('phone');
+            $table->text('address');
+
+           
+            $table->decimal('total_price', 12, 2);
+
+            $table->string('order_status')->default('Pending');
+            $table->string('payment_status')->default('Unpaid');
+
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('orders');

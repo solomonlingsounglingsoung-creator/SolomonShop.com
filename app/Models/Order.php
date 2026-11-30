@@ -4,38 +4,60 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Order extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
 
     protected $table = 'orders';
 
     protected $fillable = [
-        'voucher_no',
-        'total',
-        'qty',
-        'payment_slip',
-        'status',
-        'note',
-        'item_id',
-        'payment_id',
         'user_id',
+        'voucher_no',
+
+        // Order Information
+        'total',
+        'total_price',
+        'qty',
+        'status',
+        'order_status',
+        'note',
+
+        // Payment Information
+        'payment_id',
+        'payment_slip',
+        'payment_status',
+
+        // Customer Information
+        'customer_name',
+        'customer_email',
+        'phone',
+        'address',
     ];
 
-    public function user()
+    /**
+     * One Order has many Order Items
+     */
+    public function items(): HasMany
     {
-        return $this->belongsTo(User::class);
+        return $this->hasMany(OrderItem::class, 'order_id');
     }
 
-    public function item()
+    /**
+     * One Order belongs to one User
+     */
+    public function user(): BelongsTo
     {
-        return $this->belongsTo(Item::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function payment()
+    /**
+     * One Order belongs to one Payment
+     */
+    public function payment(): BelongsTo
     {
-        return $this->belongsTo(Payment::class);
+        return $this->belongsTo(Payment::class, 'payment_id');
     }
 }

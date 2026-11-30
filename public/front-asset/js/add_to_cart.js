@@ -1,41 +1,62 @@
 
 $(document).ready(function () {
 
-    console.log("Add to Cart JS Loaded!");
+    console.log("Bike Shop Cart JS Loaded!");
 
-    // Show cart count
+    const CART_KEY = "shops";
+
+    // Get Cart Items
+    function getCart() {
+        try {
+            return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+        } catch (error) {
+            console.error("Cart data error:", error);
+            return [];
+        }
+    }
+
+    // Save Cart Items
+    function saveCart(items) {
+        localStorage.setItem(CART_KEY, JSON.stringify(items));
+    }
+
+    // Calculate Cart Count
     function count() {
-        let items = JSON.parse(localStorage.getItem("shops") || "[]");
+        let items = getCart();
 
-        let total = 0;
-
-        $.each(items, function (i, item) {
-            total += Number(item.qty) || 0;
-        });
+        let total = items.reduce(function (sum, item) {
+            return sum + (Number(item.qty) || 0);
+        }, 0);
 
         $("#item-count").text(total);
     }
 
-    // Add to Cart
+    // Add To Cart
     $(document).on("click", ".addToCart", function (e) {
 
         e.preventDefault();
 
-        console.log("Add To Cart Button Clicked!");
-
-        let id = $(this).attr("data-id");
+        let id = String($(this).attr("data-id"));
         let name = $(this).attr("data-name");
-        let price = Number($(this).attr("data-price"));
+        let price = Number($(this).attr("data-price")) || 0;
         let discount = Number($(this).attr("data-discount")) || 0;
         let image = $(this).attr("data-image");
 
-        let items = JSON.parse(localStorage.getItem("shops") || "[]");
+        if (!id || id === "undefined") {
+            alert("Bike ID is missing!");
+            return;
+        }
 
-        let existing = items.find(item => item.id == id);
+        let items = getCart();
+
+        let existing = items.find(item => String(item.id) === id);
 
         if (existing) {
-            existing.qty = Number(existing.qty) + 1;
+
+            existing.qty = (Number(existing.qty) || 0) + 1;
+
         } else {
+
             items.push({
                 id: id,
                 name: name,
@@ -44,17 +65,25 @@ $(document).ready(function () {
                 image: image,
                 qty: 1
             });
+
         }
 
-        localStorage.setItem("shops", JSON.stringify(items));
+        saveCart(items);
 
         count();
 
-        alert(name + " added to cart!");
+        alert(name + " added to your Bike Shop cart!");
 
-        console.log(items);
+        console.log("Updated Bike Cart:", items);
+
     });
 
+    // Initial Cart Count
     count();
+
+    // Update Cart Count When Storage Changes
+    window.addEventListener("storage", function () {
+        count();
+    });
 
 });

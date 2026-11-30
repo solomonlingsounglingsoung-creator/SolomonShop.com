@@ -13,14 +13,16 @@ class Item extends Model
     use SoftDeletes;
     protected $table='items';
     protected $fillable=[
-        'code_no',
         'name',
-        'image',
+        'code_no',
         'price',
         'discount',
-        'in_stock',
         'description',
         'category_id',
+        'image',
+        'image_2',
+        'image_3',
+        'image_4',
     ];
     public function category()
     {

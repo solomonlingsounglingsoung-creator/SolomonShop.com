@@ -10,69 +10,82 @@ use Illuminate\Support\Facades\Validator;
 
 class RegisterController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | Register Controller
-    |--------------------------------------------------------------------------
-    |
-    | This controller handles the registration of new users as well as their
-    | validation and creation. By default this controller uses a trait to
-    | provide this functionality without requiring any additional code.
-    |
-    */
-
     use RegistersUsers;
 
-    /**
-     * Where to redirect users after registration.
-     *
-     * @var string
-     */
     protected $redirectTo = '/';
 
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
     public function __construct()
     {
         $this->middleware('guest');
     }
 
     /**
-     * Get a validator for an incoming registration request.
-     *
-     * @return \Illuminate\Contracts\Validation\Validator
+     * Validate registration data
      */
     protected function validator(array $data)
     {
         return Validator::make($data, [
             'name' => ['required', 'string', 'max:255'],
+
             'phone' => ['required', 'string', 'max:15'],
-            'profile' => ['required'],  
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+
+            'address' => ['required', 'string', 'max:255'],
+
+            'profile' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:2048'
+            ],
+
+            'email' => [
+                'required',
+                'string',
+                'email',
+                'max:255',
+                'unique:users,email'
+            ],
+
+            'password' => [
+                'required',
+                'string',
+                'min:8',
+                'confirmed'
+            ],
         ]);
     }
 
     /**
-     * Create a new user instance after a valid registration.
-     *
-     * @return User
+     * Create a new user instance
      */
     protected function create(array $data)
-    {      
-          $file_name = time().'.'.$data['profile']->extension();
+    {
+        // Default profile image
+        $profile = null;
 
-         $upload = $data['profile']->move(  public_path('images/profiles'), $file_name );
-       if($upload)
-        {
-            $profile="/images/profiles/".$file_name;
+        // Upload profile image
+        if (isset($data['profile']) && $data['profile']->isValid()) {
+
+            $uploadPath = public_path('images/profiles');
+
+            // Create folder if not exists
+            if (!file_exists($uploadPath)) {
+                mkdir($uploadPath, 0755, true);
+            }
+
+            $fileName = time() . '_' . uniqid() . '.' .
+                $data['profile']->extension();
+
+            $data['profile']->move($uploadPath, $fileName);
+
+            $profile = '/images/profiles/' . $fileName;
         }
+
+        // Save user to database
         return User::create([
             'name' => $data['name'],
             'phone' => $data['phone'],
+            'address' => $data['address'],
             'profile' => $profile,
             'email' => $data['email'],
             'password' => Hash::make($data['password']),

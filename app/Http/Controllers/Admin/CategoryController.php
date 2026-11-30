@@ -5,20 +5,23 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Category;
-use App\Http\Requests\CategoryRequst;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\File;
+
 class CategoryController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display categories
      */
     public function index()
     {
-        $categories=Category::orderBy('id','DESC')->get();
-        return view('admin.categories.index',compact('categories'));
+        $categories = Category::orderBy('id', 'DESC')->get();
+
+        return view('admin.categories.index', compact('categories'));
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Show create form
      */
     public function create()
     {
@@ -26,71 +29,130 @@ class CategoryController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store category
      */
     public function store(Request $request)
     {
-        $categories=Category::create($request->all());
-        $file_name=time().'.'.$request->image->extension();//12345.png
-        $upload=$request->image->move(public_path('images/categories'),$file_name);
-        if($upload)
-            {
-                $categories->image="/images/categories/".$file_name;
-            }
-            $categories->save();
-            return redirect()->route('backend.categories.index');
+        $request->validate([
+            'name'  => 'required|string|max:255',
+            'image' => 'required|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
+        ]);
+
+        $category = new Category();
+
+        $category->name = $request->name;
+
+        if ($request->hasFile('image')) {
+
+            $fileName = time() . '.' . $request->image->extension();
+
+            $request->image->move(
+                public_path('images/categories'),
+                $fileName
+            );
+
+            $category->image = '/images/categories/' . $fileName;
+        }
+
+        $category->save();
+
+        return redirect()
+            ->route('backend.categories.index')
+            ->with('success', 'Category created successfully!');
     }
 
     /**
-     * Display the specified resource.
+     * Display category
      */
     public function show(string $id)
     {
-        //
+        $category = Category::findOrFail($id);
+
+        return view('admin.categories.show', compact('category'));
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Show edit form
      */
     public function edit(string $id)
     {
-        $category=Category::find($id);
-        return view('admin.categories.edit',compact('category'));
+        $category = Category::findOrFail($id);
+
+        return view('admin.categories.edit', compact('category'));
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update category
      */
     public function update(Request $request, string $id)
     {
-          $category=Category::find($id);
         $request->validate([
-            'name'=>'required',
-            'image'=>'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
+            'name'  => 'required|string|max:255',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
         ]);
-       
-        $category->name=$request->name;
-        if($request->hasFile('image'))
-            {
-                if(!empty($request->old_image)&& file_exists(public_path($request->old_image)))
-                    {
-                        unlink(public_path($request->old_image));
-                    }
-                    $file_name=time().'.'.$request->image->extension();
-                    $request->image->move(public_path('images/categories'),$file_name);
-                    $category->image='/images/categories/'.$file_name;
+
+        $category = Category::findOrFail($id);
+
+        $category->name = $request->name;
+
+        if ($request->hasFile('image')) {
+
+            // Delete old image
+            if (
+                !empty($category->image) &&
+                File::exists(public_path($category->image))
+            ) {
+                File::delete(public_path($category->image));
             }
-            $category->save();
-            return redirect()->route('backend.categories.index');
+
+            // Upload new image
+            $fileName = time() . '.' . $request->image->extension();
+
+            $request->image->move(
+                public_path('images/categories'),
+                $fileName
+            );
+
+            $category->image = '/images/categories/' . $fileName;
+        }
+
+        $category->save();
+
+        return redirect()
+            ->route('backend.categories.index')
+            ->with('success', 'Category updated successfully!');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete category
      */
     public function destroy(string $id)
     {
-         $category=Category::find($id);
-        $category->delete();
-        return redirect()->route('backend.categories.index');
+        $category = Category::findOrFail($id);
+
+        try {
+
+            // Delete category from database
+            $category->delete();
+
+            // Delete category image after successful database deletion
+            if (
+                !empty($category->image) &&
+                File::exists(public_path($category->image))
+            ) {
+                File::delete(public_path($category->image));
+            }
+
+            return redirect()
+                ->route('backend.categories.index')
+                ->with('success', 'Category deleted successfully!');
+
+        } catch (QueryException $e) {
+
+            return redirect()
+                ->route('backend.categories.index')
+                ->with('error', 'Cannot delete category because products are connected to it.');
+
+        }
     }
 }

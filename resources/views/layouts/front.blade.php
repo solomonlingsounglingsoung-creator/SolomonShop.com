@@ -1,26 +1,25 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', 'Bike Shop')</title>
 
-    <!-- FAVICON -->
     <link rel="icon" href="{{ asset('front-assets/assets/favicon.ico') }}">
 
-    <!-- BOOTSTRAP ICONS -->
+    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- BOOTSTRAP CSS -->
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- THEME CSS -->
+    <!-- Theme CSS -->
     <link href="{{ asset('front-assets/css/styles.css') }}" rel="stylesheet">
 
-    <!-- INTERNAL CSS -->
     <style>
         * {
             box-sizing: border-box;
@@ -28,16 +27,18 @@
 
         body {
             min-height: 100vh;
-            background: linear-gradient(135deg, #5e6060, #bfbaba, #141414);
+            margin: 0;
             font-family: Arial, sans-serif;
             color: #120202;
-            margin: 0;
+            background: linear-gradient(135deg, #5e6060, #bfbaba, #141414);
         }
 
         /* NAVBAR */
+
         .navbar.navbar-expand-lg {
             background: #030f29 !important;
             padding: 15px 0;
+            width: 100%;
         }
 
         .navbar .navbar-brand {
@@ -45,6 +46,7 @@
             font-size: 32px;
             font-weight: 900;
             letter-spacing: 1px;
+            white-space: nowrap;
         }
 
         .navbar .nav-link {
@@ -59,6 +61,7 @@
 
         .navbar .navbar-toggler {
             border: 1px solid white;
+            padding: 8px 12px;
         }
 
         .navbar .navbar-toggler-icon {
@@ -66,6 +69,7 @@
         }
 
         /* CART */
+
         .navbar .btn-outline-dark {
             color: white !important;
             border-color: white !important;
@@ -83,14 +87,19 @@
         }
 
         /* DROPDOWN */
+
         .navbar .dropdown-menu {
             border: none;
             border-radius: 8px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            padding: 8px;
+            min-width: 210px;
         }
 
         .navbar .dropdown-item {
             padding: 10px 15px;
+            border-radius: 5px;
+            color: #212529;
         }
 
         .navbar .dropdown-item:hover {
@@ -98,112 +107,54 @@
             color: #087cff;
         }
 
-        /* PRODUCTS */
-        .products {
-            display: flex;
-            justify-content: center;
-            gap: 18px;
-            flex-wrap: wrap;
-            padding: 20px 15px;
-        }
+        /* USER PROFILE DROPDOWN */
 
-        /* PRODUCT CARD */
-        .product-card {
-            width: 410px;
-            height: 410px;
-            position: relative;
-            overflow: hidden;
-            border-radius: 12px;
-            background: #1f1818;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-            cursor: pointer;
-        }
-
-        .product-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-
-        .product-card:hover img {
-            transform: scale(1.05);
-        }
-
-        /* PRODUCT BADGE */
-        .product-card .badge {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            background: #ef4444;
-            color: white;
-            font-size: 11px;
-            font-weight: bold;
-            padding: 7px 12px;
-            border-radius: 20px;
-            z-index: 5;
-        }
-
-        /* PRODUCT OVERLAY */
-        .product-card .overlay {
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 100%;
-            padding: 15px;
-            padding-top: 90px;
-            color: white;
-            background: linear-gradient(transparent, rgba(0,0,0,0.95));
-        }
-
-        .product-card .overlay h2 {
-            font-size: 18px;
-            margin-bottom: 5px;
-            color: white;
-        }
-
-        .product-card .overlay p {
-            font-size: 12px;
-            color: #ddd;
-            margin-bottom: 12px;
-        }
-
-        /* PRICE */
-        .price {
-            color: #58a6ff;
-            font-size: 18px;
-            font-weight: bold;
-            margin-bottom: 12px;
-        }
-
-        .price del {
-            color: #ddd;
+        .user-dropdown-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: white !important;
+            background: transparent !important;
+            border: none !important;
+            padding: 5px 10px;
             font-size: 15px;
+            font-weight: 500;
+            box-shadow: none !important;
         }
 
-        /* BUY BUTTON */
-        .buy-btn {
-            display: block;
+        .user-dropdown-btn:hover,
+        .user-dropdown-btn:focus {
+            color: #58a6ff !important;
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        .user-navbar-image {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            border: 2px solid white;
+            display: inline-block;
+        }
+
+        .user-navbar-icon {
+            font-size: 38px;
+            color: white;
+            line-height: 1;
+        }
+
+        /* MAIN */
+
+        main {
+            min-height: 60vh;
             width: 100%;
-            text-align: center;
-            background: #087cff;
-            color: white;
-            text-decoration: none;
-            padding: 9px;
-            border-radius: 5px;
-            font-size: 13px;
-            font-weight: bold;
-            transition: 0.3s;
-            cursor: pointer;
-        }
-
-        .buy-btn:hover {
-            background: #005dcc;
-            color: white;
         }
 
         /* FOOTER */
+
         .footer {
             margin-top: 50px;
             background: #030f29;
@@ -219,14 +170,48 @@
             margin: auto;
         }
 
+        .footer-item {
+            flex: 1;
+            min-width: 0;
+        }
+
         .footer-item h3 {
             color: #58a6ff;
             margin-bottom: 15px;
+            font-size: 21px;
         }
 
         .footer-item p {
             color: #ddd;
-            margin: 8px 0;
+            margin: 10px 0;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer-item p i {
+            color: #58a6ff;
+            margin-right: 5px;
+        }
+
+        /* ADDRESS */
+
+        .footer-address {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .footer-address i {
+            color: #58a6ff;
+            font-size: 18px;
+            margin-top: 2px;
+        }
+
+        .footer-address span {
+            color: #ddd;
+            font-size: 14px;
+            line-height: 1.7;
         }
 
         .copyright {
@@ -239,38 +224,53 @@
         }
 
         /* TABLET */
-        @media (max-width: 1000px) {
-            .product-card {
-                width: 380px;
-                height: 380px;
-            }
-        }
 
-        /* MOBILE */
-        @media (max-width: 850px) {
+        @media (max-width: 991px) {
+
             .navbar .navbar-collapse {
-                padding-top: 15px;
+                padding: 20px 0 10px;
             }
 
             .navbar .navbar-nav {
-                margin-bottom: 15px;
+                width: 100%;
+                margin: 0 0 15px !important;
+                gap: 5px;
+            }
+
+            .navbar .nav-item {
+                width: 100%;
             }
 
             .navbar .nav-link {
                 padding: 12px 15px;
+                border-radius: 6px;
             }
 
-            .products {
-                flex-direction: column;
+            .navbar .nav-link:hover {
+                background: rgba(255,255,255,0.08);
+            }
+
+            .navbar .btn-outline-dark {
+                display: inline-flex;
                 align-items: center;
-                gap: 18px;
-                padding: 15px;
+                width: fit-content;
+                margin: 0 0 15px 0 !important;
+                padding: 10px 15px;
             }
 
-            .product-card {
+            .navbar .dropdown.mx-3 {
+                margin: 0 !important;
+                width: fit-content;
+            }
+
+            .navbar .dropdown-menu {
+                position: static !important;
                 width: 100%;
-                max-width: 410px;
-                height: 410px;
+                margin-top: 8px;
+            }
+
+            .user-dropdown-btn {
+                margin-bottom: 5px;
             }
 
             .footer-box {
@@ -279,49 +279,101 @@
                 text-align: center;
                 gap: 30px;
             }
+
+            .footer-item {
+                width: 100%;
+            }
+
+            .footer-address {
+                justify-content: center;
+            }
         }
 
-        /* SMALL PHONE */
-        @media (max-width: 500px) {
+        /* MOBILE */
+
+        @media (max-width: 576px) {
+
+            .navbar.navbar-expand-lg {
+                padding: 12px 0;
+            }
+
+            .navbar .container {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
             .navbar .navbar-brand {
-                font-size: 28px;
+                font-size: 25px;
             }
 
-            .product-card {
-                width: 100%;
-                height: 390px;
+            .navbar .navbar-toggler {
+                padding: 7px 10px;
             }
 
-            .product-card .overlay {
-                padding: 15px;
-                padding-top: 80px;
+            .navbar .navbar-collapse {
+                padding-top: 22px;
             }
 
-            .product-card .overlay h2 {
-                font-size: 17px;
+            .navbar .navbar-nav {
+                margin-bottom: 18px !important;
             }
 
-            .product-card .overlay p {
-                font-size: 11px;
+            .navbar .nav-link {
+                font-size: 15px;
+                padding: 13px 15px;
             }
 
-            .price {
-                font-size: 16px;
+            .navbar .btn-outline-dark {
+                margin-bottom: 15px !important;
+            }
+
+            .navbar .dropdown.mx-3 {
+                margin-bottom: 5px !important;
+            }
+
+            .user-dropdown-btn {
+                margin-bottom: 5px;
+                max-width: 100%;
             }
 
             .footer {
                 padding: 35px 20px 15px;
             }
+
+            .footer-item {
+                width: 100%;
+            }
+
+            .copyright {
+                font-size: 12px;
+            }
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 360px) {
+
+            .navbar .navbar-brand {
+                font-size: 22px;
+            }
+
+            .navbar .container {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
         }
     </style>
 
     @yield('styles')
+
 </head>
 
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+
         <div class="container px-4 px-lg-5">
 
             <a class="navbar-brand" href="{{ route('shop') }}">
@@ -329,163 +381,312 @@
             </a>
 
             <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent"
-                aria-controls="navbarSupportedContent"
-                aria-expanded="false"
-                aria-label="Toggle navigation">
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
 
                 <span class="navbar-toggler-icon"></span>
+
             </button>
 
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
 
+                <!-- NAVIGATION -->
+
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
 
                     <li class="nav-item">
-                        <a class="nav-link active" href="{{ route('shop') }}">
+                        <a class="nav-link" href="{{ route('shop') }}">
                             Home
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#about">
+                        <a class="nav-link" href="{{ route('shop') }}#about">
                             About
                         </a>
                     </li>
 
                     <li class="nav-item dropdown">
+
                         <a class="nav-link dropdown-toggle"
-                            id="navbarDropdown"
-                            href="#"
-                            role="button"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false">
+                           id="navbarDropdown"
+                           href="#"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
                             Shop
                         </a>
 
                         <ul class="dropdown-menu">
+
                             <li>
                                 <a class="dropdown-item" href="{{ route('shop') }}">
                                     All Products
                                 </a>
                             </li>
 
-                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
 
                             <li>
-                                <a class="dropdown-item" href="#popular">
+                                <a class="dropdown-item" href="{{ route('shop') }}#popular">
                                     Popular Items
                                 </a>
                             </li>
 
                             <li>
-                                <a class="dropdown-item" href="#new-arrivals">
+                                <a class="dropdown-item" href="{{ route('shop') }}#new-arrivals">
                                     New Arrivals
                                 </a>
                             </li>
+
                         </ul>
+
                     </li>
+
                 </ul>
 
-                <!-- CART BUTTON -->
+                <!-- CART -->
+
                 <a href="{{ route('item-carts.carts') }}"
-                    class="btn btn-outline-dark me-3">
+                   class="btn btn-outline-dark me-3">
 
                     <i class="bi-cart-fill me-1"></i>
                     Cart
 
                     <span class="badge bg-dark text-white ms-1 rounded-pill"
-                        id="item-count">0</span>
+                          id="item-count">0</span>
+
                 </a>
 
-                <!-- LOGIN / REGISTER -->
+                <!-- AUTHENTICATION -->
+
                 @guest
 
-                    <a href="{{ route('login') }}" class="btn text-white mx-2">
+                    <a href="{{ route('login') }}"
+                       class="btn text-white mx-2">
                         Login
                     </a>
 
-                    <a href="{{ route('register') }}" class="btn btn-dark">
+                    <a href="{{ route('register') }}"
+                       class="btn btn-dark">
                         Register
                     </a>
 
                 @else
 
-                    <!-- USER DROPDOWN -->
+                    @php
+                        $user = Auth::user();
+
+                        $isAdmin = in_array($user->role, [
+                            'Admin',
+                            'Super Admin'
+                        ]);
+
+                        // Profile image: support both profile and profile_image
+                        $profilePath = $user->profile ?: $user->profile_image;
+
+                        $profilePath = $profilePath
+                            ? ltrim($profilePath, '/')
+                            : null;
+
+                        $profileExists = $profilePath &&
+                            file_exists(public_path($profilePath));
+                    @endphp
+
                     <div class="dropdown mx-3">
 
-                        <a href="#"
-                            class="text-decoration-none text-white dropdown-toggle"
-                            role="button"
-                            id="userDropdown"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false">
+                        <button class="user-dropdown-btn dropdown-toggle"
+                                type="button"
+                                id="userDropdown"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false">
 
-                            {{ Auth::user()->name }}
-                        </a>
+                            @if($profileExists)
 
-                        <ul class="dropdown-menu">
+                                <img src="{{ asset($profilePath) }}"
+                                     alt="User Profile"
+                                     class="user-navbar-image"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
 
-                            @if(Auth::user()->role == "User")
-
-                                <li>
-                                    <a href="#" class="dropdown-item">
-                                        Profile
-                                    </a>
-                                </li>
+                                <i class="bi bi-person-circle user-navbar-icon"
+                                   style="display:none;"></i>
 
                             @else
 
+                                <i class="bi bi-person-circle user-navbar-icon"></i>
+
+                            @endif
+
+                            <span>{{ $user->name }}</span>
+
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end"
+                            aria-labelledby="userDropdown">
+
+                            {{-- ADMIN AND SUPER ADMIN --}}
+
+                            @if($isAdmin)
+
                                 <li>
-                                    <a href="{{ url('/backend') }}" class="dropdown-item">
+                                    <a href="{{ route('backend.dashboard') }}"
+                                       class="dropdown-item">
+
+                                        <i class="bi bi-speedometer2 me-2"></i>
                                         Admin Panel
+
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+
+                            @endif
+
+                            {{-- MY ACCOUNT --}}
+
+                            <li>
+                                <a href="{{ route('profile.index') }}"
+                                   class="dropdown-item">
+
+                                    <i class="bi bi-grid me-2"></i>
+                                    My Account
+
+                                </a>
+                            </li>
+
+                            {{-- EDIT PROFILE --}}
+
+                            <li>
+                                <a href="{{ route('profile.edit') }}"
+                                   class="dropdown-item">
+
+                                    <i class="bi bi-person me-2"></i>
+                                    Edit Profile
+
+                                </a>
+                            </li>
+
+                            {{-- MY ORDERS: NORMAL USERS ONLY --}}
+
+                            @if(!$isAdmin)
+
+                                <li>
+                                    <a href="{{ route('profile.orders') }}"
+                                       class="dropdown-item">
+
+                                        <i class="bi bi-bag me-2"></i>
+                                        My Orders
+
                                     </a>
                                 </li>
 
                             @endif
 
-                            <li>
-                                <a class="dropdown-item"
-                                    href="{{ route('logout') }}"
-                                    onclick="event.preventDefault();
-                                    document.getElementById('logout-form').submit();">
-                                    Logout
-                                </a>
+                            {{-- CHANGE PASSWORD --}}
 
-                                <form id="logout-form"
-                                    action="{{ route('logout') }}"
-                                    method="POST"
-                                    class="d-none">
+                            <li>
+                                <a href="{{ route('profile.password') }}"
+                                   class="dropdown-item">
+
+                                    <i class="bi bi-lock me-2"></i>
+                                    Change Password
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+
+                            {{-- LOGOUT --}}
+
+                            <li>
+                                <form action="{{ route('logout') }}" method="POST">
                                     @csrf
+
+                                    <button type="submit"
+                                            class="dropdown-item text-danger">
+
+                                        <i class="bi bi-box-arrow-right me-2"></i>
+                                        Logout
+
+                                    </button>
                                 </form>
                             </li>
 
                         </ul>
+
                     </div>
 
                 @endguest
 
             </div>
+
         </div>
+
     </nav>
 
     <!-- MAIN CONTENT -->
-    @yield('content')
+
+    <main>
+
+        @if(session('order_success'))
+
+            <div class="container mt-3">
+
+                <div class="alert alert-success alert-dismissible fade show"
+                     role="alert">
+
+                    <i class="bi bi-check-circle-fill me-2"></i>
+
+                    {{ session('order_success') }}
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+
+            </div>
+
+        @endif
+
+        @yield('content')
+
+    </main>
 
     <!-- FOOTER -->
+
     <footer class="footer">
 
         <div class="footer-box">
 
+            <!-- ABOUT -->
+
             <div class="footer-item" id="about">
+
                 <h3>About Us</h3>
+
                 <p>Welcome to Bike Shop.</p>
+
                 <p>Your trusted online shopping store.</p>
+
             </div>
 
+            <!-- CONTACT -->
+
             <div class="footer-item">
+
                 <h3>Contact</h3>
 
                 <p>
@@ -497,12 +698,35 @@
                     <i class="bi bi-envelope"></i>
                     Email: solomon2512006@gmail.com
                 </p>
+
             </div>
 
+            <!-- OPENING HOURS -->
+
             <div class="footer-item">
+
                 <h3>Opening Hours</h3>
+
                 <p>Monday - Friday</p>
+
                 <p>9:00 AM - 5:00 PM</p>
+
+            </div>
+
+            <!-- ADDRESS -->
+
+            <div class="footer-item">
+
+                <h3>Address</h3>
+
+                <div class="footer-address">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    <span>
+                        No. 39, Nyi Nyut Yay Street,
+                        Yangon, Myanmar
+                    </span>
+                </div>
+
             </div>
 
         </div>
@@ -514,95 +738,156 @@
     </footer>
 
     <!-- JQUERY -->
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <!-- BOOTSTRAP JS -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- THEME JS -->
+
     <script src="{{ asset('front-assets/js/scripts.js') }}"></script>
 
-    <!-- INTERNAL ADD TO CART JS -->
+    <!-- CART JAVASCRIPT -->
+
     <script>
-    $(document).ready(function () {
 
-        console.log("Add to Cart JS Loaded!");
+        $(document).ready(function () {
 
-        // Get Cart Data
-        function getCartItems() {
-            try {
-                let items = JSON.parse(localStorage.getItem("shops") || "[]");
-                return Array.isArray(items) ? items : [];
-            } catch (error) {
-                console.error("Cart data error:", error);
-                return [];
-            }
-        }
+            // Get Cart Items
 
-        // Update Cart Count
-        function count() {
-            let items = getCartItems();
-            let total = 0;
+            function getCartItems() {
 
-            $.each(items, function (i, item) {
-                total += Number(item.qty) || 0;
-            });
+                try {
 
-            $("#item-count").text(total);
-        }
+                    let items = JSON.parse(
+                        localStorage.getItem("shops") || "[]"
+                    );
 
-        // Add To Cart
-        $(document).on("click", ".addToCart", function (e) {
+                    return Array.isArray(items) ? items : [];
 
-            e.preventDefault();
+                } catch (error) {
 
-            console.log("Add To Cart Button Clicked!");
+                    console.error("Cart data error:", error);
 
-            let id = $(this).attr("data-id");
-            let name = $(this).attr("data-name");
-            let price = Number($(this).attr("data-price"));
-            let discount = Number($(this).attr("data-discount")) || 0;
-            let image = $(this).attr("data-image");
+                    return [];
 
-            if (!id || !name || !Number.isFinite(price)) {
-                console.error("Product information is missing!");
-                alert("Product information is incomplete!");
-                return;
+                }
+
             }
 
-            let items = getCartItems();
+            // Save Cart Items
 
-            let existing = items.find(function (item) {
-                return String(item.id) === String(id);
-            });
+            function saveCartItems(items) {
 
-            if (existing) {
-                existing.qty = (Number(existing.qty) || 0) + 1;
-            } else {
-                items.push({
-                    id: id,
-                    name: name,
-                    price: price,
-                    discount: discount,
-                    image: image,
-                    qty: 1
+                localStorage.setItem(
+                    "shops",
+                    JSON.stringify(items)
+                );
+
+                updateCartCount();
+
+            }
+
+            // Update Cart Count
+
+            function updateCartCount() {
+
+                let items = getCartItems();
+
+                let total = 0;
+
+                $.each(items, function (i, item) {
+
+                    total += Math.max(0, Number(item.qty) || 0);
+
                 });
+
+                $("#item-count").text(total);
+
             }
 
-            localStorage.setItem("shops", JSON.stringify(items));
+            // Add To Cart
 
-            count();
+            $(document).on("click", ".addToCart", function (e) {
 
-            console.log("Cart Items:", items);
+                e.preventDefault();
+
+                let id = $(this).attr("data-id");
+                let name = $(this).attr("data-name");
+                let price = Number($(this).attr("data-price"));
+
+                let discount = Number(
+                    $(this).attr("data-discount")
+                ) || 0;
+
+                let image = $(this).attr("data-image") || "";
+
+                if (
+                    !id ||
+                    !name ||
+                    !Number.isFinite(price) ||
+                    price < 0
+                ) {
+
+                    console.error("Product information is missing!");
+
+                    return;
+
+                }
+
+                let items = getCartItems();
+
+                let existing = items.find(function (item) {
+
+                    return String(item.id) === String(id);
+
+                });
+
+                if (existing) {
+
+                    existing.qty = (Number(existing.qty) || 0) + 1;
+
+                } else {
+
+                    items.push({
+
+                        id: id,
+                        name: name,
+                        price: price,
+                        discount: discount,
+                        image: image,
+                        qty: 1
+
+                    });
+
+                }
+
+                saveCartItems(items);
+
+            });
+
+            // Initial Cart Count
+
+            updateCartCount();
+
+            // Clear Cart After Successful Order
+
+            @if(session('order_success'))
+
+                localStorage.removeItem("shops");
+
+                updateCartCount();
+
+            @endif
+
         });
 
-        // Initial Cart Count
-        count();
-
-    });
     </script>
 
     <!-- PAGE SCRIPTS -->
+
     @yield('scripts')
 
 </body>
